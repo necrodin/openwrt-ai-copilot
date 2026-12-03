@@ -2,6 +2,28 @@
 
 All notable changes to OpenWrt AI Copilot are documented here.
 
+## [1.0.1] — 2026-12-03
+
+### Fixed
+
+- Fixed Docker frontend binding to all network interfaces.
+- Fixed browser API requests for LAN and custom-port access.
+- Fixed backend reverse proxy configuration at build time.
+- Fixed first-run setup connectivity in Docker deployments.
+- Wait for backend health checks before starting the frontend.
+- Corrected the CORS environment variable configuration.
+- Persist SSH trusted host keys in the writable Docker data volume.
+- Persist AI provider configuration in the writable Docker data volume.
+
+### Validation
+
+- Verified clean Docker installation and first-run setup.
+- Verified localhost and LAN access.
+- Verified login, logout and session persistence.
+- Verified real OpenWrt router onboarding and live monitoring.
+- Verified persistence across backend container restarts.
+- Pre-release baseline: 1239 passed, 1 skipped, 0 failed.
+
 ## [1.0.0] — 2026-08-15
 
 ### Added

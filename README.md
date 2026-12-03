@@ -4,7 +4,7 @@ A self-hostable, provider-independent AI copilot for managing OpenWrt routers
 and small fleets. Ask questions about your network in natural language, watch
 live router state, and manage devices over SSH — all from one web UI.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 ## Overview
 
@@ -160,6 +160,36 @@ docker compose -f docker/docker-compose.yml up --build
 
 - Frontend: http://localhost:3000
 - Backend API docs: http://localhost:8000/api/docs
+
+### Docker access and first-run setup
+
+- Local access: http://localhost:3000
+- LAN access: http://<docker-host-ip>:3000
+- Fresh installations display the administrator setup wizard.
+- Existing installations retain their accounts and settings.
+
+Set a strong, persistent SECRET_KEY before deployment.
+Configure CORS_ORIGINS as a JSON array of trusted browser origins.
+Do not use wildcard origins.
+
+Browser API requests use a same-origin reverse proxy.
+
+The Docker data volume preserves the database, AI provider
+configuration and SSH trusted host keys across restarts and upgrades.
+
+Do not expose the application or backend API directly to the
+public internet. Use appropriate firewall rules and HTTPS.
+
+### Upgrade from v1.0.0
+
+Back up the existing data volume and retain your current
+SECRET_KEY and other environment settings.
+
+    git pull --ff-only
+    docker compose -f docker/docker-compose.yml up -d --build
+
+Do not use docker compose down -v during an upgrade,
+as this removes persistent data volumes.
 
 ## OpenWrt Setup
 

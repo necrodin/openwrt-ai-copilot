@@ -20,7 +20,9 @@ RUN pip install --no-cache-dir \
 FROM python:3.12-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    DATABASE_URL="sqlite:////data/openwrt_ai.db"
+    DATABASE_URL="sqlite:////data/openwrt_ai.db" \
+    OPENWRT_AI_KNOWN_HOSTS="/data/known_hosts" \
+    PROVIDER_CONFIG_FILE="/data/providers.yaml"
 WORKDIR /app
 
 COPY --from=build /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages

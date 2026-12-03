@@ -13,7 +13,7 @@ backend. Future RAG builds on this abstraction only.
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from vectorstore.config import (
     DEFAULT_STORE_TYPES,
