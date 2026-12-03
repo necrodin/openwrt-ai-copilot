@@ -16,7 +16,7 @@ services:
       DATABASE_URL: sqlite:////data/openwrt_ai.db
       SECRET_KEY: ${SECRET_KEY:-change-me}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-      BACKEND_CORS_ORIGINS: '["http://localhost:3000"]'
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:3000"]}'
       AUTH_ADMIN_API_KEY: ${AUTH_ADMIN_API_KEY:-}
       AUTH_READONLY_API_KEY: ${AUTH_READONLY_API_KEY:-}
       AUTH_ADMIN_USERNAME: ${AUTH_ADMIN_USERNAME:-}
@@ -37,14 +37,15 @@ services:
       context: ../frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_BASE_URL: http://localhost:3000/api/v1
+        NEXT_PUBLIC_API_BASE_URL: /api/v1
+        BACKEND_INTERNAL_URL: http://backend:8000
     environment:
       BACKEND_INTERNAL_URL: http://backend:8000
     ports:
       - "3000:3000"
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
     networks:
       - internal
       - frontend

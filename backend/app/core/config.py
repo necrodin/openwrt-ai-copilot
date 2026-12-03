@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "OpenWrt AI Copilot"
-    app_version: str = "1.0.0"
+    app_version: str = "1.0.1"
     environment: str = "development"
 
     # Build identity: the git commit and build timestamp of the deployed
